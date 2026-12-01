@@ -55,7 +55,7 @@ h1{font-size:1.5rem;margin:0;letter-spacing:-.01em;text-wrap:balance}
  <div class="fly" id="fly" hidden><div class="fly-map"></div><div class="fly-txt"><div class="fly-k">CAMPUS FLYOVER · FROM THE BUS</div><div class="fly-cap">Loading map…</div><div class="fly-sub"></div><button class="fly-play" type="button">Replay flyover</button></div></div>
  <div class="tabs" role="tablist" aria-label="Directions">
   <button class="tab" role="tab" id="tt" aria-selected="true" aria-controls="pt"><span id="ttl">Testing</span><small id="tts">Lindner 1210/1225 · TUC 417/419</small></button>
-  <button class="tab" role="tab" id="tr" aria-selected="false" aria-controls="pr"><span id="trl">Role play</span><small>Tangeman, Great Hall</small></button>
+  <button class="tab" role="tab" id="tr" aria-selected="false" aria-controls="pr"><span id="trl">Role play</span><small>Tangeman, Room 425</small></button>
  </div>
 
 
@@ -86,7 +86,7 @@ h1{font-size:1.5rem;margin:0;letter-spacing:-.01em;text-wrap:balance}
  <section class="panel" id="pr" role="tabpanel" aria-labelledby="tr" hidden><div class="col">
   <div class="stage" id="rstage"></div>
   <ol class="steps" id="sr"></ol>
-  <p class="note">Tangeman University Center (TUC), 2766 UC MainStreet. Great Hall is TUC 465 (400 Level / 4th floor, South Wing). The west entrance (by the Bearcat store) puts you on the 300 Level; go up 1 floor. Diagram only, not to scale.</p>
+  <p class="note">Tangeman University Center (TUC), 2766 UC MainStreet. Check in at TUC 425 (400 Level / 4th floor). The west entrance (by the Bearcat store) puts you on the 300 Level; go up 1 floor. Diagram only, not to scale.</p>
   <div class="row"><button class="btn fill" id="rr">Replay</button><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Tangeman+University+Center+2766+UC+MainStreet+Cincinnati+OH">Open Tangeman in Google Maps</a></div>
  </div></section>
 </div>
@@ -147,9 +147,9 @@ function tucSteps(dest,where){return[
  ['Enter Tangeman University Center (TUC) at the west entrance','This puts you on the 300 Level (3rd floor), by the Bearcat store.',0],
  ['Take the elevator or stairs up 1 floor','Go up to the 400 Level (4th floor) and get off there.',.5],
  [dest,where,.92]]}
-$('rstage').innerHTML=tucSVG('GREAT HALL','a');
+$('rstage').innerHTML=tucSVG('ROOM 425','a');
 var pr=Player($('sr'),tucRender('a'),6500);
-pr.load(tucSteps('Report to the Great Hall (TUC 465)','South Wing, 400 Level. Check in at the time on your card.'));
+pr.load(tucSteps('Report to TUC 425','400 Level (4th floor). Check in at the time on your card.'));
 
 /* ---------- Lindner routes (landmark directions) ---------- */
 var rt=$('rt'),dot=$('dot');
@@ -181,9 +181,9 @@ function setRoom(r,play){
  if(tuc){
   $('tucstage').innerHTML=tucSVG('ROOM '+r,'b');
   al.hidden=false;al.textContent='';al.appendChild(document.createTextNode('STAY IN TANGEMAN (TUC) FOR YOUR TEST'));
-  var sm=document.createElement('small');sm.textContent='Your test is in TUC Room '+r+' on the 4th floor, the same building as the Great Hall. Do NOT go to Lindner Hall.';al.appendChild(sm);
+  var sm=document.createElement('small');sm.textContent='Your test is in TUC Room '+r+' on the 4th floor of Tangeman. Do NOT go to Lindner Hall.';al.appendChild(sm);
   pl.load(tucSteps('Room '+r+' is on the 400 Level','Tangeman University Center, 4th floor. Look for room '+r+'. Do NOT go to Lindner Hall.'));
-  $('tnote').textContent='Tangeman (TUC) · Room '+r+' is on the 4th floor, in the same building as the Great Hall. Do NOT go to Lindner Hall for this test.';
+  $('tnote').textContent='Tangeman (TUC) · Room '+r+' is on the 4th floor of Tangeman. Do NOT go to Lindner Hall for this test.';
   $('mapt').href='https://www.google.com/maps/search/?api=1&query=Tangeman+University+Center+2766+UC+MainStreet+Cincinnati+OH';$('mapt').textContent='Open Tangeman in Google Maps';
  }else{
   al.hidden=true;
@@ -222,7 +222,7 @@ function init(){
  PERSONAL=!!(name||prep||test);
  var WT='Wait on the 2nd or 3rd floor of Tangeman (TUC) until ';
  function waitBox(items){var w=$('waitbox');w.textContent='';items.forEach(function(it){var h=document.createElement('b');h.textContent=it[0];w.appendChild(h);w.appendChild(document.createTextNode(it[1]))});w.hidden=false}
- if(!PERSONAL)waitBox([['WHERE TO GO WHEN YOU ARRIVE','Follow the WHEN YOU ARRIVE line on your timing card. Test first: go straight to your test room (be there 30 minutes early). Some early role plays: go straight to the Great Hall. Everyone else: wait on the 2nd or 3rd floor of Tangeman (TUC) until your check-in time.'],['BETWEEN EVENTS','Before a role play or presentation: wait on the 2nd or 3rd floor of Tangeman (TUC) until your check-in time. Before a test: be at your test room 30 minutes early.']]);
+ if(!PERSONAL)waitBox([['WHERE TO GO WHEN YOU ARRIVE','Follow the WHEN YOU ARRIVE line on your timing card. Test first: go straight to your test room (be there 30 minutes early). Some early role plays: go straight to TUC 425. Everyone else: wait on the 2nd or 3rd floor of Tangeman (TUC) until your check-in time.'],['BETWEEN EVENTS','Before a role play or presentation: wait on the 2nd or 3rd floor of Tangeman (TUC) until your check-in time. Before a test: be at your test room 30 minutes early.']]);
  if(PERSONAL){
   var qr=Q.get('room')||'',hasTest=['1210','1225','417','419'].indexOf(qr)>=0;
   $('rooms').hidden=true;
@@ -232,7 +232,7 @@ function init(){
    $('sub').textContent='Ohio DECA Districts 6, 12 & 13 · Dec 8–9, 2026 · Tangeman University Center';
    $('tr').querySelector('span').textContent=pres?'Your presentation':'Your role play';
    FLYKIND='notest';FLYRP=rpw;
-   waitBox([['WHEN YOU ARRIVE',early?'Go straight to the Great Hall (TUC 465, 4th floor).':WT+'your check-in time ('+prep+').']]);
+   waitBox([['WHEN YOU ARRIVE',early?'Go straight to TUC 425 (4th floor).':WT+'your check-in time ('+prep+').']]);
    show(1,true);return;
   }
   r=qr;var tuc=isTUC(r);
@@ -247,7 +247,7 @@ function init(){
   tab=testFirst?'testing':'roleplay';
   FLYROOM=r;FLYRP=rpw;FLYKIND=tuc?'tuc':(testFirst?'testfirst_lindner':'rpfirst_lindner');
   if(testFirst)waitBox([['WHEN YOU ARRIVE','Go straight to your test room ('+(tuc?'TUC ':'Lindner ')+r+'). Be there by 8:30 AM, 30 minutes before your test.'],['AFTER YOUR TEST','Go to Tangeman (TUC). '+WT+'your check-in time ('+prep+').']]);
-  else waitBox([['WHEN YOU ARRIVE',early?'Go straight to the Great Hall (TUC 465, 4th floor).':WT+'your check-in time ('+prep+').'],['AFTER YOUR '+rpw.toUpperCase(),Q.get('g')==='1'?'Go to your test room ('+(tuc?'TUC ':'Lindner ')+r+') immediately after your '+rpw+' ends.':'Be at your test room ('+(tuc?'TUC ':'Lindner ')+r+') by 10:30 AM, 30 minutes before your test.']]);
+  else waitBox([['WHEN YOU ARRIVE',early?'Go straight to TUC 425 (4th floor).':WT+'your check-in time ('+prep+').'],['AFTER YOUR '+rpw.toUpperCase(),Q.get('g')==='1'?'Go to your test room ('+(tuc?'TUC ':'Lindner ')+r+') immediately after your '+rpw+' ends.':'Be at your test room ('+(tuc?'TUC ':'Lindner ')+r+') by 10:30 AM, 30 minutes before your test.']]);
  }
  setRoom(r,false);
  show(TABS.indexOf(tab),true);
@@ -285,17 +285,17 @@ function scenes(kind,room,rp){
   S.push({cap:'Walk to Lindner Hall',sub:'Head to the Lindner Hall main entrance for your test in Room '+room+'.',path:R_NE_LIND,ms:8000,hl:'lind'});
   S.push({cap:'Your test: Lindner '+room,sub:'Room '+room+' is on the 1st floor. Be there by 8:30 AM. Use the Test tab for the inside route.',hold:LIND,ms:3200,hl:'lind',zoom:16.8});
   S.push({cap:'After your test',sub:'Walk back to Tangeman (northeast doors).',path:rev(R_NE_LIND),ms:7000,hl:'tuc'});
-  S.push({cap:'Your '+rp+': Great Hall',sub:'Wait on the 2nd or 3rd floor of Tangeman until your check-in time, then go up to the Great Hall (4th floor).',hold:[-84.5175,39.13155],ms:4200,hl:'tuc',zoom:16.8});
+  S.push({cap:'Your '+rp+': check in at TUC 425',sub:'Wait on the 2nd or 3rd floor of Tangeman until your check-in time, then go up to TUC 425 (4th floor).',hold:[-84.5175,39.13155],ms:4200,hl:'tuc',zoom:16.8});
  } else if(kind==='rpfirst_lindner'){
-  S.push({cap:'Your '+rp+': Great Hall',sub:'Inside Tangeman, the Great Hall is on the 4th floor. Use the '+(rp==='presentation'?'Presentation':'Role play')+' tab for the inside route.',hold:[-84.5175,39.13155],ms:4200,hl:'tuc',zoom:16.8});
+  S.push({cap:'Your '+rp+': check in at TUC 425',sub:'Inside Tangeman, Room 425 is on the 4th floor. Use the '+(rp==='presentation'?'Presentation':'Role play')+' tab for the inside route.',hold:[-84.5175,39.13155],ms:4200,hl:'tuc',zoom:16.8});
   S.push({cap:'Then: your test in Lindner '+room,sub:'Leave Tangeman by the northeast doors and walk to Lindner Hall. Be in Room '+room+' by 10:30 AM.',path:R_NE_LIND,ms:8000,hl:'lind'});
   S.push({cap:'Lindner Hall main entrance',sub:'Room '+room+' is on the 1st floor. Use the Test tab for the inside route.',hold:LIND,ms:3500,hl:'lind',zoom:16.8});
  } else if(kind==='tuc'){
-  S.push({cap:'Everything is in Tangeman',sub:'Your '+rp+' (Great Hall) and your test (Room '+room+') are both on the 4th floor. Do NOT go to Lindner.',hold:[-84.5175,39.13155],ms:5200,hl:'tuc',zoom:16.8});
+  S.push({cap:'Everything is in Tangeman',sub:'Your '+rp+' check-in (TUC 425) and your test (Room '+room+') are both on the 4th floor. Do NOT go to Lindner.',hold:[-84.5175,39.13155],ms:5200,hl:'tuc',zoom:16.8});
  } else if(kind==='notest'){
-  S.push({cap:'Your '+rp+': Great Hall',sub:'Inside Tangeman, the Great Hall is on the 4th floor.',hold:[-84.5175,39.13155],ms:4500,hl:'tuc',zoom:16.8});
+  S.push({cap:'Your '+rp+': check in at TUC 425',sub:'Inside Tangeman, Room 425 is on the 4th floor.',hold:[-84.5175,39.13155],ms:4500,hl:'tuc',zoom:16.8});
  } else {
-  S.push({cap:'Tangeman (TUC): Great Hall',sub:'All role plays and presentations are in the Great Hall, 4th floor. TUC test rooms 417 and 419 are on the same floor.',hold:[-84.5175,39.13155],ms:4500,hl:'tuc',zoom:16.8});
+  S.push({cap:'Tangeman (TUC): check in at Room 425',sub:'Role plays and presentations check in at TUC 425, 4th floor. TUC test rooms 417 and 419 are on the same floor.',hold:[-84.5175,39.13155],ms:4500,hl:'tuc',zoom:16.8});
   S.push({cap:'Lindner Hall tests (Rooms 1210 and 1225)',sub:'Leave Tangeman by the northeast doors and walk to Lindner Hall.',path:R_NE_LIND,ms:8000,hl:'lind'});
  }
  S.push({cap:'Your whole route',sub:'Red line = where you walk. Tap Replay flyover to watch again.',fit:true,ms:1500});
