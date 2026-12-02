@@ -423,7 +423,7 @@ if(wl&&wl.length){
  var pick=wl.filter(function(e){return !day||e[0]===day});
  function wbtn(e,label){var a=document.createElement('a');a.className='calbtn';a.style.background='#000';a.href=e[1];a.target='_blank';a.rel='noopener';a.textContent=label;return a}
  if(pick.length===1){box.insertBefore(wbtn(pick[0],'Add to Apple Wallet'),box.children[1]);}
- else{var wr=document.createElement('div');wr.className='calrow';pick.forEach(function(e){wr.appendChild(wbtn(e,'Wallet pass: '+(e[0]===8?'TUESDAY':'WEDNESDAY')))});box.insertBefore(wr,box.children[1]);}
+ else{var wr=document.createElement('div');wr.className='calrow';pick.forEach(function(e){wr.appendChild(wbtn(e,'Wallet pass: '+(e[2]?e[2]:(e[0]===8?'TUESDAY':'WEDNESDAY'))))});box.insertBefore(wr,box.children[1]);}
 }
 var who=document.getElementById('who');if(who&&who.parentNode)who.parentNode.insertBefore(box,who.nextSibling);
 window.DECA_CAL={day:day,ics:ics};
